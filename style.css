@@ -1,0 +1,187 @@
+:root {
+    --bg: #0b1220;
+    --surface: #111c2e;
+    --surface-hover: #17263d;
+    --border: #263750;
+
+    --text: #e6edf7;
+    --text-muted: #91a2ba;
+
+    --accent: #4f8cff;
+    --accent-hover: #3678ed;
+
+    --danger: #e45c69;
+    --danger-hover: #c94755;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    padding: 40px 20px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+}
+
+h1 {
+    margin-bottom: 28px;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    display: flex;
+    justify-content: center;
+}
+
+#book-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding: 13px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+input, select {
+    padding: 11px 13px;
+    background: #0b1729;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+input:focus, select:focus {
+    border-color: var(--accent);
+}
+
+input::placeholder {
+    color: var(--text-muted);
+}
+
+input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+button {
+    padding: 10px 16px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 16px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: var(--accent-hover);
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+#read-filters, #sort-by, #sort-order {
+    cursor: pointer;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+#books {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+}
+
+.book-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: 0.2s;
+}
+
+.book-card:hover {
+    background: var(--surface-hover);
+    border-color: #3b5475;
+}
+
+.book-card h3 {
+    margin-bottom: 4px;
+    font-size: 18px;
+}
+
+.book-card p {
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.book-card button {
+    margin-top: 4px;
+}
+
+.book-card button:last-child {
+    background: var(--danger);
+}
+
+.book-card button:last-child:hover {
+    background: var(--danger-hover);
+}
+
+#message {
+    margin: 16px 0;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+#load-more-btn {
+    display: block;
+    margin: 28px auto 0;
+    padding: 12px 24px;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 24px 14px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    #book-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #book-form input, #book-form select, #book-form button {
+        width: 100%;
+    }
+
+    #books {
+        grid-template-columns: 1fr;
+    }
+}

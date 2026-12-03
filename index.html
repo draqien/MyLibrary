@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Library</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Моя библиотека</h1>
+
+  <form id="book-form">
+    <input type="text" name="title" placeholder="Название" required>
+    <input type="text" name="author" placeholder="Автор" required>
+    <input type="number" name="year" placeholder="Год" required>
+
+    <label>
+      <input type="checkbox" name="isRead"> 
+      Прочитана
+    </label>
+
+    <button type="submit">Добавить книгу</button>
+  </form>
+
+  <div class="filters">
+    <select id="read-filters">
+      <option value="all">Все книги</option>
+      <option value="true">Прочитанные</option>
+      <option value="false">Непрочитанные</option>
+    </select>
+
+    <input type="text" id="search" placeholder="Поиск по названию">
+
+    <select id="sort-by">
+      <option value="">Без сортировки</option>
+      <option value="year">По году</option>
+      <option value="title">По названию</option>
+    </select>
+
+    <select id="sort-order">
+      <option value="asc">По возрастанию</option>
+      <option value="desc">По убыванию</option>
+    </select>
+  </div>
+
+  <p id="message"></p>
+
+  <div id="books"></div>
+
+  <button id="load-more-btn">Загрузить ещё</button>
+</body> <script type="module" src="./main.js"></script>
+</html>
